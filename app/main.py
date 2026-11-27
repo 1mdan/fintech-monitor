@@ -1,14 +1,17 @@
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 from . import db
 from .probes import TARGETS, probe
 from .stats import percentile, spread_pct, uptime_pct
 
 INTERVAL_SEC = 65  # Monobank: ліміт 1 запит/60 с
+STATIC_DIR = Path(__file__).parent / "static"
 
 
 async def collector_loop():
@@ -29,6 +32,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Fintech Monitor", lifespan=lifespan)
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/api/summary")
