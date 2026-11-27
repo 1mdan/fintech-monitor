@@ -3,10 +3,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
+load_dotenv()
+
 from . import db
+from .alerts import AlertState, evaluate, load_config, send_telegram
 from .probes import TARGETS, probe
 from .stats import percentile, spread_pct, uptime_pct
 
@@ -15,11 +19,15 @@ STATIC_DIR = Path(__file__).parent / "static"
 
 
 async def collector_loop():
+    cfg = load_config()
+    state = AlertState()
     async with httpx.AsyncClient() as client:
         while True:
             results = await asyncio.gather(*(probe(client, n) for n in TARGETS))
             for r in results:
                 db.save_probe(r)
+                for msg in evaluate(state, r, cfg):
+                    await send_telegram(client, cfg, msg)
             await asyncio.sleep(INTERVAL_SEC)
 
 
