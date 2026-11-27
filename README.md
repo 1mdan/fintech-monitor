@@ -8,13 +8,25 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-4.4.7-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
+<<<<<<< HEAD
+=======
+![CI](https://github.com/1mdan/fintech-monitor/actions/workflows/ci.yml/badge.svg)
+>>>>>>> b93424a (docs: add CI badge and dashboard screenshot)
 
 </div>
 
 ---
 
+<<<<<<< HEAD
 <img width="1362" height="886" alt="image" src="https://github.com/user-attachments/assets/2f578473-1b49-48e6-ba0a-e13a722abceb" />
 
+=======
+<div>
+
+![Dashboard](docs/dashboard.png)
+
+</div>
+>>>>>>> b93424a (docs: add CI badge and dashboard screenshot)
 
 **Fintech Monitor** is a lightweight observability service that continuously probes public currency endpoints of **Monobank**, **NBU (National Bank of Ukraine)**, and **PrivatBank**. It records latency, HTTP availability, JSON schema health, and USD/UAH exchange rates in SQLite, visualizes them on a live dark-mode dashboard, and dispatches deduplicated alerts with recovery notifications to Telegram.
 
@@ -111,7 +123,10 @@ flowchart LR
 
    ```bash
    pip install -r requirements.txt
+<<<<<<< HEAD
    pip install python-dotenv
+=======
+>>>>>>> b93424a (docs: add CI badge and dashboard screenshot)
    ```
 
 ### Configuration
